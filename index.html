@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Chronos Master Countdown</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col md:flex-row font-body-md text-body-md bg-background text-on-surface">
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-outline-variant/30 bg-surface-container-low p-6 flex flex-col gap-6 shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-tertiary">hourglass_empty</span>
+            <h1 class="text-xl font-bold tracking-tight text-white">Chronos Hub</h1>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <h2 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">New Countdown</h2>
+            
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs text-outline font-medium" for="event-name">Event Name</label>
+                <div class="premium-input bg-surface-container border border-outline-variant/30 rounded-lg transition-all duration-300">
+                    <input class="w-full bg-transparent border-0 focus:ring-0 px-3 py-2 text-sm text-on-surface placeholder:text-outline/40" id="event-name" placeholder="e.g., Product Launch" type="text">
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs text-outline font-medium" for="target-date">Target Date</label>
+                <div class="premium-input bg-surface-container border border-outline-variant/30 rounded-lg transition-all duration-300 flex items-center pr-2">
+                    <input class="w-full bg-transparent border-0 focus:ring-0 px-3 py-2 text-sm text-on-surface" id="target-date" style="color-scheme: dark;" type="date">
+                </div>
+            </div>
+
+            <button type="button" id="add-btn" class="w-full bg-tertiary text-on-tertiary font-semibold py-2.5 rounded-lg text-sm transition-transform active:scale-[0.98] hover:opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-tertiary/10">
+                <span class="material-symbols-outlined text-sm">add</span>Add Event
+            </button>
+        </div>
+
+        <hr class="border-outline-variant/20">
+
+        <div class="flex flex-col gap-3 flex-1 overflow-y-auto">
+            <h2 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Your Timelines</h2>
+            <div id="events-list" class="flex flex-col gap-2">
+                <p class="text-xs text-outline/50 italic" id="empty-state">No scheduled timelines found.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col justify-center items-center p-8 relative">
+        <div id="active-countdown-screen" class="w-full max-w-xl flex flex-col items-center text-center hidden">
+            <span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest mb-2">Target Lock Matrix</span>
+            <h2 id="active-title" class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-8">No Event Selected</h2>
+            
+            <div class="grid grid-cols-4 gap-4 w-full bg-surface-container/40 border border-outline-variant/10 p-6 md:p-8 rounded-2xl shadow-2xl">
+                <div class="flex flex-col items-center">
+                    <span id="display-days" class="font-display text-4xl md:text-7xl font-extrabold text-white">00</span>
+                    <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider mt-2">Days</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span id="display-hours" class="font-display text-4xl md:text-7xl font-extrabold text-white">00</span>
+                    <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider mt-2">Hrs</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span id="display-mins" class="font-display text-4xl md:text-7xl font-extrabold text-white">00</span>
+                    <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider mt-2">Min</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span id="display-secs" class="font-display text-4xl md:text-7xl font-extrabold text-tertiary">00</span>
+                    <span class="font-label-caps text-[10px] text-outline uppercase tracking-wider mt-2">Sec</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="fallback-screen" class="flex flex-col items-center gap-3 text-center text-outline max-w-sm">
+            <span class="material-symbols-outlined text-4xl opacity-40">tab_unselected</span>
+            <p class="text-sm">Select an event horizon from the sidebar repository to isolate its live tracking clock.</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
